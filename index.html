@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIA - Plataforma IA Multi-Sucursal</title>
+    <style>
+        /* Mobile-First Responsive Design */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background: #f5f5f5; 
+            color: #333; 
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .header { 
+            background: linear-gradient(135deg, #E31E24 0%, #C41E3A 100%); 
+            color: white; 
+            padding: 1rem; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header h1 { 
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            margin: 0;
+            color: white;
+            letter-spacing: 2px;
+        }
+        
+        .header .subtitle { 
+            font-size: 0.875rem; 
+            opacity: 0.9; 
+            margin-top: 0.25rem; 
+        }
+        
+        .store-selector {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            min-width: 200px;
+        }
+        
+        .store-selector option {
+            background: #333;
+            color: white;
+        }
+        
+        .container { 
+            padding: 1rem; 
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .store-info {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid #E31E24;
+        }
+        
+        .store-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .store-stat {
+            text-align: center;
+        }
+        
+        .store-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E31E24;
+        }
+        
+        .store-stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+        
+        /* Mobile Navigation */
+        .nav-tabs { 
+            display: flex; 
+            gap: 0.5rem; 
+            margin-bottom: 1rem; 
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .nav-tab { 
+            background: #f8f9fa; 
+            border: 1px solid #e5e7eb; 
+            padding: 0.75rem 1rem; 
+            border-radius: 0.5rem; 
+            cursor: pointer; 
+            font-weight: 500; 
+            color: #374151; 
+            transition: all 0.2s; 
+            white-space: nowrap; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            font-size: 0.875rem;
+            min-width: max-content;
+            touch-action: manipulation;
+        }
+        
+        .nav-tab.active { 
+            background: linear-gradient(135deg, #E31E24 0%, #C41E3A 100%); 
+            color: white; 
+            border-color: #E31E24; 
+            box-shadow: 0 2px 8px rgba(227, 30, 36, 0.3); 
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* Responsive Grid System */
+        .grid { 
+            display: grid; 
+            gap: 1rem; 
+            grid-template-columns: 1fr;
+        }
+        
+        .card { 
+            background: white; 
+            border-radius: 0.75rem; 
+            padding: 1.25rem; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); 
+            border: 1px solid #f3f4f6; 
+            transition: all 0.2s;
+        }
+        
+        .card.clickable:hover { 
+            transform: translateY(-1px); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            cursor: pointer; 
+        }
+        
+        .card.clickable:active {
+            transform: translateY(0);
+        }
+        
+        .card-title { 
+            font-size: 1rem; 
+            font-weight: 600; 
+            margin-bottom: 0.5rem; 
+        }
+        
+        .card-subtitle { 
+            font-size: 0.875rem; 
+            color: #6b7280; 
+        }
+        
+        .metric-large { 
+            font-size: 2rem; 
+            font-weight: 700; 
+            line-height: 1.2;
+        }
+        
+        .section-title { 
+            font-size: 1.25rem; 
+            font-weight: 600; 
+            margin-bottom: 1rem; 
+            border-bottom: 2px solid #E31E24; 
+            padding-bottom: 0.5rem; 
+            color: #333; 
+        }
+        
+        /* Responsive Tables */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            font-size: 0.875rem;
+            min-width: 600px;
+        }
+        
+        th, td { 
+            padding: 0.75rem; 
+            text-align: left; 
+            border-bottom: 1px solid #e5e7eb; 
+            vertical-align: middle; 
+        }
+        
+        th { 
+            background: #f8f9fa; 
+            font-weight: 600; 
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        td .clickable { 
+            cursor: pointer; 
+            text-decoration: underline; 
+            color: #1e40af; 
+            font-weight: 500; 
+        }
+        
+        /* Badges */
+        .badge { 
+            padding: 0.375rem 0.75rem; 
+            border-radius: 1rem; 
+            font-size: 0.75rem; 
+            font-weight: 500; 
+            display: inline-block; 
+            margin: 0.125rem; 
+        }
+        
+        .badge-danger { background: #fecaca; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+        .badge-success { background: #dcfce7; color: #166534; }
+        .badge-event { background-color: #e5e7eb; color: #374151; }
+        
+        /* Chef Selection - Mobile Optimized */
+        .chef-selection-container { 
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; 
+        }
+        
+        .selection-column .card { 
+            padding: 1rem; 
+        }
+        
+        .selection-column .card-title { 
+            font-size: 1rem; 
+        }
+        
+        .selection-column .card-subtitle { 
+            font-size: 0.875rem; 
+        }
+        
+        .selection-column.disabled { 
+            opacity: 0.5; 
+            pointer-events: none; 
+        }
+        
+        .selectable-card.selected { 
+            border-color: #E31E24; 
+            box-shadow: 0 0 0 2px #E31E24; 
+        }
+        
+        .recipe-results-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 1rem; 
+        }
+        
+        .recipe-item { 
+            display: flex; 
+            align-items: flex-start; 
+            padding: 1rem; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 0.75rem;
+            gap: 0.75rem;
+        }
+        
+        .recipe-item input[type="checkbox"] { 
+            margin-top: 0.25rem;
+            transform: scale(1.2);
+        }
+        
+        .recipe-item-info { 
+            flex-grow: 1; 
+            cursor: pointer; 
+        }
+        
+        .recipe-item-info h4 { 
+            font-size: 1rem; 
+            font-weight: 600; 
+            margin-bottom: 0.25rem;
+        }
+        
+        .recipe-item-info p { 
+            font-size: 0.875rem; 
+            color: #6b7280; 
+        }
+        
+        /* Factors Container - Mobile Stack */
+        .factors-container { 
+            display: flex; 
+            flex-direction: column;
+            gap: 1rem; 
+            margin-bottom: 1rem; 
+        }
+        
+        .event-list { 
+            list-style: none; 
+            padding: 0; 
+            font-size: 0.875rem; 
+        }
+        
+        .event-list li { 
+            margin-bottom: 0.75rem; 
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+        }
+        
+        .weather-grid { 
+            display: grid; 
+            grid-template-columns: repeat(5, 1fr); 
+            text-align: center;
+            gap: 0.5rem;
+        }
+        
+        .weather-grid .day { 
+            font-weight: 600; 
+            font-size: 0.75rem; 
+        }
+        
+        .weather-grid .weather-icon { 
+            font-size: 1.5rem; 
+            margin: 0.25rem 0;
+        }
+        
+        .weather-grid .temp { 
+            font-size: 0.875rem; 
+        }
+        
+        /* Mobile-Optimized Modals */
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.7); 
+            display: none; 
+            align-items: flex-end; 
+            justify-content: center; 
+            z-index: 1000; 
+            padding: 0;
+        }
+        
+        .modal-content { 
+            background: white; 
+            border-radius: 1rem 1rem 0 0; 
+            width: 100%; 
+            max-height: 80vh; 
+            overflow-y: auto; 
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2); 
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .modal-close { 
+            position: absolute; 
+            top: 1rem; 
+            right: 1rem; 
+            background: #e5e7eb; 
+            border: none; 
+            border-radius: 50%; 
+            width: 2.5rem; 
+            height: 2.5rem; 
+            font-size: 1.25rem; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 10;
+            touch-action: manipulation;
+        }
+        
+        .modal-body { 
+            padding: 2rem 1.5rem; 
+        }
+        
+        .modal-actions { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 0.75rem; 
+            margin-top: 1.5rem; 
+        }
+        
+        /* Buttons */
+        .btn { 
+            padding: 0.75rem 1.25rem; 
+            border: none; 
+            border-radius: 0.75rem; 
+            cursor: pointer; 
+            font-weight: 500; 
+            transition: all 0.2s; 
+            font-size: 1rem;
+            touch-action: manipulation;
+            text-align: center;
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(135deg, #E31E24 0%, #C41E3A 100%); 
+            color: white; 
+        }
+        
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-strategy { 
+            background-color: #e5e7eb; 
+            color: #374151; 
+            font-size: 0.875rem; 
+            padding: 0.5rem 0.75rem; 
+            margin: 0.125rem; 
+            border-radius: 0.5rem;
+        }
+        
+        .trend { 
+            font-size: 1rem; 
+            font-weight: 600; 
+            margin-left: 0.5rem; 
+        }
+        
+        .trend-up { color: #10b981; }
+        .trend-down { color: #dc2626; }
+        
+        /* Comparison View */
+        .comparison-view {
+            display: none;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .comparison-store {
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            background: white;
+        }
+        
+        .comparison-store h3 {
+            color: #E31E24;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-metrics {
+            display: grid;
+            gap: 0.5rem;
+        }
+        
+        .comparison-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .comparison-metric:last-child {
+            border-bottom: none;
+        }
+        
+        /* Tablet and Desktop Breakpoints */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1200px;
+                padding: 1.5rem;
+            }
+            
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .grid.grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .factors-container {
+                flex-direction: row;
+            }
+            
+            .factors-container .card {
+                flex: 1;
+            }
+            
+            .recipe-results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .chef-selection-container {
+                flex-direction: row;
+                grid-template-columns: 2fr 1fr;
+            }
+            
+            .modal-overlay {
+                align-items: center;
+                padding: 1rem;
+            }
+            
+            .modal-content {
+                border-radius: 1rem;
+                max-width: 600px;
+                width: 95%;
+                max-height: 90vh;
+                animation: fadeIn 0.3s ease-out;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: scale(0.9); }
+                to { opacity: 1; transform: scale(1); }
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .grid.grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .grid.grid-cols-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            body {
+                font-size: 14px;
+            }
+            
+            .metric-large {
+                font-size: 1.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>DIA</h1>
+                <div class="subtitle">Plataforma IA Multi-Sucursal</div>
+            </div>
+            <select class="store-selector" id="storeSelector" onchange="switchStore()">
+                <option value="bsas_centro">Buenos Aires Centro</option>
+                <option value="zona_norte">Zona Norte - San Isidro</option>
+                <option value="zona_sur">Zona Sur - Quilmes</option>
+                <option value="cordoba">Córdoba Capital</option>
+                <option value="mendoza">Mendoza Centro</option>
+                <option value="mar_del_plata">Mar del Plata</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="store-info" id="storeInfo">
+            <div id="storeDetails"></div>
+            <div class="store-stats" id="storeStats"></div>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab(event, 'manager-view')">📊 Panel</button>
+            <button class="nav-tab" onclick="showTab(event, 'inventory')">📦 Stock</button>
+            <button class="nav-tab" onclick="showTab(event, 'customers')">👥 Clientes</button>
+            <button class="nav-tab" onclick="showTab(event, 'forecast')">📈 Pronóstico</button>
+            <button class="nav-tab" onclick="showTab(event, 'chef-lidy')">👨‍🍳 Chef IA</button>
+            <button class="nav-tab" onclick="showTab(event, 'insights')">💡 Insights</button>
+            <button class="nav-tab" onclick="showTab(event, 'comparison')">🔍 Comparar</button>
+        </div>
+
+        <div id="manager-view" class="tab-content active">
+            <!-- Quick Store Switcher -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h2 class="section-title">Cambiar Sucursal</h2>
+                <div class="store-switcher-grid" id="storeSwitcherGrid"></div>
+            </div>
+            
+            <div class="grid grid-cols-2" style="gap: 1.5rem;">
+                <div>
+                    <h2 class="section-title">Resumen de Stock</h2>
+                    <div class="grid">
+                        <div class="card clickable" onclick="showTab(null, 'inventory', true)">
+                            <div class="card-title">SKUs Perecederos</div>
+                            <div id="manager-perishable-count" class="metric-large"></div>
+                        </div>
+                        <div class="card clickable" onclick="showTab(null, 'inventory', true)">
+                            <div class="card-title">Productos en Riesgo</div>
+                            <div id="manager-at-risk-item-count" class="metric-large" style="color: #f59e0b;"></div>
+                        </div>
+                        <div class="card clickable" onclick="showTab(null, 'inventory', true)">
+                            <div class="card-title">Valor en Stock</div>
+                            <div id="manager-total-stock-value" class="metric-large"></div>
+                        </div>
+                        <div class="card clickable" onclick="showTab(null, 'inventory', true)">
+                            <div class="card-title">Valor en Riesgo</div>
+                            <div id="manager-at-risk-value" class="metric-large" style="color: #dc2626;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="section-title">Resumen de Clientes</h2>
+                    <div class="grid">
+                        <div id="kpi-total-clients" class="card clickable" onclick="showTab(null, 'customers', true)"></div>
+                        <div id="kpi-avg-basket" class="card clickable" onclick="showTab(null, 'customers', true)"></div>
+                        <div id="kpi-visit-freq" class="card clickable" onclick="showTab(null, 'customers', true)"></div>
+                        <div id="kpi-ytd-revenue" class="card clickable" onclick="showTab(null, 'customers', true)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="inventory" class="tab-content">
+            <h2 class="section-title">Productos en Riesgo de Stock</h2>
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th style="text-align: center;">SKU</th>
+                                <th style="text-align: center;">Stock</th>
+                                <th style="text-align: center;">Valor en Riesgo</th>
+                                <th style="text-align: center;">Vence en</th>
+                                <th style="text-align: center;">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="at-risk-item-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="customers" class="tab-content">
+            <div class="grid grid-cols-3" id="customer-segment-list"></div>
+        </div>
+
+        <div id="forecast" class="tab-content">
+            <h2 class="section-title">Factores Externos (próx. 7 días)</h2>
+            <div class="factors-container">
+                <div class="card">
+                    <div class="card-title">📅 Eventos</div>
+                    <ul id="events-list" class="event-list"></ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">⚽ Partidos</div>
+                    <ul id="matches-list" class="event-list"></ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">🌦️ Clima</div>
+                    <div id="weather-forecast" class="weather-grid"></div>
+                </div>
+            </div>
+            <h2 class="section-title">Pronóstico de Demanda</h2>
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th style="text-align: center;">Stock</th>
+                                <th style="text-align: center;">Demanda Prevista</th>
+                                <th>Factores de Influencia</th>
+                                <th style="text-align: center;">Estado</th>
+                                <th>Recomendación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="forecast-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="chef-lidy" class="tab-content">
+            <div class="card">
+                <div class="chef-selection-container">
+                    <div id="segment-selection-column" class="selection-column">
+                        <h3 class="section-title">Paso 1: Seleccioná el Segmento</h3>
+                        <div id="chef-ia-segments" class="grid"></div>
+                    </div>
+                    <div id="chef-selection-column" class="selection-column disabled">
+                        <h3 class="section-title">Paso 2: Elegí el Chef</h3>
+                        <div id="chef-ia-chef-list" class="grid"></div>
+                    </div>
+                </div>
+                
+                <div id="chef-ia-results-container" style="display:none; margin-top: 1.5rem;">
+                    <h3 class="section-title">Paso 3: Seleccioná las Recetas</h3>
+                    <div id="chef-ia-recipes-container" class="recipe-results-grid"></div>
+                    <div id="chef-ia-campaign-buttons" style="margin-top: 1rem; text-align:center;">
+                        <button class="btn btn-primary" onclick="createEmailCampaignFromSelected()">Crear Campaña</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="insights" class="tab-content">
+            <div class="card">
+                <div class="card-title">Panel de Impacto de la Plataforma</div>
+                <div class="grid grid-cols-4" style="margin-top: 1.5rem; text-align: center;">
+                    <div class="card clickable" onclick="handleInsightClick('overstock')">
+                        <div class="card-subtitle">Valor de Exceso Gestionado (Mes)</div>
+                        <div id="insights-overstock-value" class="metric-large"></div>
+                    </div>
+                    <div class="card clickable" onclick="handleInsightClick('recipe')">
+                        <div class="card-subtitle">Impacto de Recetas Promovidas</div>
+                        <div id="insights-recipe-impact" class="metric-large" style="color: #10b981;"></div>
+                    </div>
+                    <div class="card clickable" onclick="handleInsightClick('losses')">
+                        <div class="card-subtitle">Pérdidas Totales Reducidas</div>
+                        <div id="insights-losses-reduced" class="metric-large" style="color: #3b82f6;"></div>
+                    </div>
+                    <div class="card clickable" onclick="handleInsightClick('projection')">
+                        <div class="card-subtitle">Proyección Anual de Reducción</div>
+                        <div id="insights-annual-projection" class="metric-large" style="color: #dc2626;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="comparison" class="tab-content">
+            <h2 class="section-title">Comparación Multi-Sucursal</h2>
+            <div class="comparison-grid" id="comparison-grid"></div>
+        </div>
+    </div>
+    
+    <div id="confirmation-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px; text-align: center;">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2 id="confirmation-title" style="margin-bottom: 1rem;"></h2>
+                <p id="confirmation-message" style="font-size: 1rem; line-height: 1.5;"></p>
+                <button id="confirmation-close" class="btn btn-primary" style="margin-top: 2rem;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="action-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h3 id="action-modal-title" style="margin-bottom: 1rem;"></h3>
+                <div id="action-modal-buttons" class="modal-actions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN MULTI-SUCURSAL ---
+        let currentStore = 'bsas_centro';
+        
+        const storeConfigs = {
+            bsas_centro: {
+                name: 'Buenos Aires Centro',
+                address: 'Av. Corrientes 1234, CABA',
+                type: 'Urbano Compacto',
+                size: '450m²',
+                manager: 'María González',
+                employees: 18,
+                demographics: 'Profesionales jóvenes, oficinistas',
+                perishableCount: 85,
+                kpis: {
+                    totalClients: { current: 1890, previous: 1756, period: "vs Semana Anterior" },
+                    avgBasket: { current: 2450.80, previous: 2285.50, period: "vs Mes Anterior" },
+                    visitFreq: { current: 2.3, previous: 2.1, period: "vs Mes Anterior" },
+                    ytdRevenue: { current: 18_450_680, previous: 16_890_750, period: "vs Año Anterior" }
+                },
+                products: ['Sushi para oficina', 'Ensaladas premium', 'Café gourmet', 'Snacks saludables', 'Vino de calidad'],
+                factors: ['Hora de almuerzo empresarial', 'Happy hour', 'Congestión vehicular'],
+                customerSegments: [
+                    { id: 1, name: 'Ejecutivos en Lunch', clients: 856, status: 'Saludable', tendency: 'up', details: { basket: 3250.80, freq: 2.8}, strategic_suggestions: [{text:'Menú Ejecutivo', action:'recipe'}, {text:'Descuento Corporativo', action:'promotion'}], recommendedChef: 3 },
+                    { id: 2, name: 'Oficinistas Quick', clients: 1245, status: 'En Atención', tendency: 'down', details: { basket: 1890.50, freq: 2.1}, strategic_suggestions: [{text:'Combo Express', action:'price'}, {text:'Delivery Flash', action:'promotion'}], recommendedChef: 4 }
+                ],
+                weather: [
+                    { day: 'Vie', temp: '22°C', condition: '☀️' }, { day: 'Sáb', temp: '24°C', condition: '☀️' },
+                    { day: 'Dom', temp: '19°C', condition: '🌦️' }, { day: 'Lun', temp: '16°C', condition: '🌧️' },
+                    { day: 'Mar', temp: '20°C', condition: '☁️' }
+                ]
+            },
+            zona_norte: {
+                name: 'Zona Norte - San Isidro',
+                address: 'Av. Libertador 5678, San Isidro',
+                type: 'Hipermercado Familiar',
+                size: '1200m²',
+                manager: 'Carlos Mendez',
+                employees: 45,
+                demographics: 'Familias de clase media-alta, madres',
+                perishableCount: 156,
+                kpis: {
+                    totalClients: { current: 3245, previous: 3089, period: "vs Semana Anterior" },
+                    avgBasket: { current: 5250.80, previous: 4965.50, period: "vs Mes Anterior" },
+                    visitFreq: { current: 1.8, previous: 1.9, period: "vs Mes Anterior" },
+                    ytdRevenue: { current: 42_450_680, previous: 38_890_750, period: "vs Año Anterior" }
+                },
+                products: ['Carnes premium', 'Orgánicos', 'Productos importados', 'Vinos de alta gama', 'Quesos finos'],
+                factors: ['Fin de semana familiar', 'Asados dominicales', 'Eventos escolares'],
+                customerSegments: [
+                    { id: 1, name: 'Familias Premium', clients: 1856, status: 'Saludable', tendency: 'up', details: { basket: 7250.80, freq: 1.6}, strategic_suggestions: [{text:'Recetas Gourmet', action:'recipe'}, {text:'Club Premium', action:'promotion'}], recommendedChef: 1 },
+                    { id: 2, name: 'Madres Ocupadas', clients: 1389, status: 'Saludable', tendency: 'up', details: { basket: 4180.50, freq: 2.2}, strategic_suggestions: [{text:'Kit Cena Familiar', action:'recipe'}, {text:'Descuento Familiar', action:'price'}], recommendedChef: 2 }
+                ],
+                weather: [
+                    { day: 'Vie', temp: '20°C', condition: '☀️' }, { day: 'Sáb', temp: '22°C', condition: '☀️' },
+                    { day: 'Dom', temp: '18°C', condition: '🌦️' }, { day: 'Lun', temp: '15°C', condition: '🌧️' },
+                    { day: 'Mar', temp: '19°C', condition: '☁️' }
+                ]
+            },
+            zona_sur: {
+                name: 'Zona Sur - Quilmes',
+                address: 'Av. Rivadavia 9876, Quilmes',
+                type: 'Supermercado Barrial',
+                size: '680m²',
+                manager: 'Liliana Fernández',
+                employees: 22,
+                demographics: 'Familias trabajadoras, jubilados',
+                perishableCount: 95,
+                kpis: {
+                    totalClients: { current: 2845, previous: 2756, period: "vs Semana Anterior" },
+                    avgBasket: { current: 1967.70, previous: 1845.20, period: "vs Mes Anterior" },
+                    visitFreq: { current: 2.4, previous: 2.2, period: "vs Mes Anterior" },
+                    ytdRevenue: { current: 22_450_680, previous: 21_090_750, period: "vs Año Anterior" }
+                },
+                products: ['Productos básicos', 'Ofertas especiales', 'Marcas económicas', 'Carnes populares', 'Verduras de estación'],
+                factors: ['Día de cobro', 'Promociones 2x1', 'Transporte público'],
+                customerSegments: [
+                    { id: 1, name: 'Familias Ahorrativas', clients: 1845, status: 'Saludable', tendency: 'up', details: { basket: 2250.80, freq: 2.8}, strategic_suggestions: [{text:'Recetas Económicas', action:'recipe'}, {text:'2x1 Básicos', action:'promotion'}], recommendedChef: 2 },
+                    { id: 2, name: 'Jubilados', clients: 1000, status: 'En Atención', tendency: 'down', details: { basket: 1480.50, freq: 1.9}, strategic_suggestions: [{text:'Descuento Tercera Edad', action:'price'}, {text:'Porciones Pequeñas', action:'recipe'}], recommendedChef: 2 }
+                ],
+                weather: [
+                    { day: 'Vie', temp: '18°C', condition: '☀️' }, { day: 'Sáb', temp: '20°C', condition: '☀️' },
+                    { day: 'Dom', temp: '16°C', condition: '🌦️' }, { day: 'Lun', temp: '13°C', condition: '🌧️' },
+                    { day: 'Mar', temp: '17°C', condition: '☁️' }
+                ]
+            },
+            cordoba: {
+                name: 'Córdoba Capital',
+                address: 'Av. Colón 3456, Nueva Córdoba',
+                type: 'Universitario',
+                size: '580m²',
+                manager: 'Juan Pablo Morales',
+                employees: 25,
+                demographics: 'Estudiantes universitarios, jóvenes profesionales',
+                perishableCount: 78,
+                kpis: {
+                    totalClients: { current: 1567, previous: 1234, period: "vs Semana Anterior" },
+                    avgBasket: { current: 1450.80, previous: 1325.50, period: "vs Mes Anterior" },
+                    visitFreq: { current: 3.1, previous: 2.8, period: "vs Mes Anterior" },
+                    ytdRevenue: { current: 15_450_680, previous: 14_090_750, period: "vs Año Anterior" }
+                },
+                products: ['Comida rápida', 'Cerveza artesanal', 'Snacks', 'Pasta instantánea', 'Energizantes'],
+                factors: ['Período de exámenes', 'Fiestas estudiantiles', 'Inicio de clases'],
+                customerSegments: [
+                    { id: 1, name: 'Estudiantes Universitarios', clients: 1156, status: 'Saludable', tendency: 'up', details: { basket: 1250.80, freq: 3.5}, strategic_suggestions: [{text:'Combo Estudiante', action:'price'}, {text:'Recetas Rápidas', action:'recipe'}], recommendedChef: 4 },
+                    { id: 2, name: 'Jóvenes Profesionales', clients: 411, status: 'En Atención', tendency: 'up', details: { basket: 2180.50, freq: 2.1}, strategic_suggestions: [{text:'Happy Hour', action:'promotion'}, {text:'Cenas Express', action:'recipe'}], recommendedChef: 3 }
+                ],
+                weather: [
+                    { day: 'Vie', temp: '25°C', condition: '☀️' }, { day: 'Sáb', temp: '27°C', condition: '☀️' },
+                    { day: 'Dom', temp: '23°C', condition: '🌦️' }, { day: 'Lun', temp: '20°C', condition: '🌧️' },
+                    { day: 'Mar', temp: '24°C', condition: '☁️' }
+                ]
+            },
+            mendoza: {
+                name: 'Mendoza Centro',
+                address: 'Av. San Martín 7890, Ciudad',
+                type: 'Turístico-Gastronómico',
+                size: '720m²',
+                manager: 'Sofia Ruiz',
+                employees: 28,
+                demographics: 'Turistas, locales gastronómicos, bodegueros',
+                perishableCount: 134,
+                kpis: {
+                    totalClients: { current: 1890, previous: 2156, period: "vs Semana Anterior" },
+                    avgBasket: { current: 3650.80, previous: 3285.50, period: "vs Mes Anterior" },
+                    visitFreq: { current: 1.4, previous: 1.6, period: "vs Mes Anterior" },
+                    ytdRevenue: { current: 26_450_680, previous: 24_890_750, period: "vs Año Anterior" }
+                },
+                products: ['Vinos mendocinos', 'Carnes de montaña', 'Productos regionales', 'Quesos de cabra', 'Aceite de oliva'],
+                factors: ['Temporada turística', 'Vendimia', 'Festivales gastronómicos'],
+                customerSegments: [
+                    { id: 1, name: 'Turistas Gastronómicos', clients: 756, status: 'Saludable', tendency: 'up', details: { basket: 5250.80, freq: 1.2}, strategic_suggestions: [{text:'Pack Turístico', action:'promotion'}, {text:'Maridajes', action:'recipe'}], recommendedChef: 1 },
+                    { id: 2, name: 'Locales Mendocinos', clients: 1134, status: 'En Atención', tendency: 'down', details: { basket: 2680.50, freq: 1.8}, strategic_suggestions: [{text:'Productos Regionales', action:'promotion'}, {text:'Tradición Cuyana', action:'recipe'}], recommendedChef: 2 }
+                ],
+                weather: [
+                    { day: 'Vie', temp: '28°C', condition: '☀️' }, { day: 'Sáb', temp: '30°C', condition: '☀️' },
+                    { day: 'Dom', temp: '26°C', condition: '🌦️' }, { day: 'Lun', temp: '23°C', condition: '🌧️' },
+                    { day: 'Mar', temp: '27°C', condition: '☁️' }
+                ]
+            },
+            mar_del_plata: {
+                name: 'Mar del Plata',
+                address: 'Av. Constitución 4567, Centro',
+                type: 'Costero Estacional',
+                size: '890m²',
+                manager: 'Roberto Alvarez',
+                employees: 35,
+                demographics: 'Turistas, veraneantes, locales',
+                perishableCount: 167,
+                kpis: {
+                    totalClients: { current: 4567, previous: 3890, period: "vs Semana Anterior" },
+                    avgBasket: { current: 2950.80, previous: 2785.50, period: "vs Mes Anterior" },
+                    visitFreq: { current: 1.6, previous: 1.8, period: "vs Mes Anterior" },
+                    ytdRevenue: { current: 35_450_680, previous: 31_890_750, period: "vs Año Anterior" }
+                },
+                products: ['Mariscos frescos', 'Helados artesanales', 'Bebidas refrescantes', 'Parrilla costera', 'Alfajores marplatenses'],
+                factors: ['Temporada alta', 'Fin de semana largo', 'Clima playero'],
+                customerSegments: [
+                    { id: 1, name: 'Veraneantes', clients: 2856, status: 'Saludable', tendency: 'up', details: { basket: 3650.80, freq: 1.3}, strategic_suggestions: [{text:'Pack Playa', action:'promotion'}, {text:'Mariscos Frescos', action:'recipe'}], recommendedChef: 1 },
+                    { id: 2, name: 'Familias Marplatenses', clients: 1711, status: 'Saludable', tendency: 'up', details: { basket: 2180.50, freq: 2.2}, strategic_suggestions: [{text:'Tradición Costera', action:'recipe'}, {text:'Descuento Locales', action:'price'}], recommendedChef: 2 }
+                ],
+                weather: [
+                    { day: 'Vie', temp: '24°C', condition: '☀️' }, { day: 'Sáb', temp: '26°C', condition: '☀️' },
+                    { day: 'Dom', temp: '22°C', condition: '🌦️' }, { day: 'Lun', temp: '19°C', condition: '🌧️' },
+                    { day: 'Mar', temp: '23°C', condition: '☁️' }
+                ]
+            }
+        };
+
+        const categories = ['Frutas', 'Verduras', 'Carnes', 'Pescados', 'Lácteos', 'Bebidas'];
+        const baseNames = {
+            'Frutas': ['Frutillas', 'Uvas Red Globe', 'Mango', 'Palta', 'Kiwi', 'Banana', 'Manzana Roja', 'Durazno', 'Naranja Valencia', 'Pera'],
+            'Verduras': ['Rúcula', 'Tomate Perita', 'Brócoli', 'Zanahoria', 'Zapallito', 'Lechuga Manteca', 'Morrón Amarillo', 'Cebola Morada', 'Papa', 'Espinaca'],
+            'Carnes': ['Carne Picada', 'Pechuga de Pollo', 'Bife de Chorizo', 'Chorizo Colorado', 'Costilla de Cerdo', 'Lomo', 'Cuadril', 'Vacío', 'Molleja', 'Panceta'],
+            'Pescados': ['Salmón', 'Merluza', 'Langostinos', 'Calamar', 'Pulpo', 'Sardina', 'Abadejo', 'Mejillones', 'Bacalao', 'Atún Fresco'],
+            'Lácteos': ['Queso Brie', 'Yogur Griego', 'Leche Entera', 'Queso Crema', 'Manteca', 'Queso Cuartirolo', 'Reggianito', 'Cream Cheese', 'Crema de Leche', 'Muzzarella'],
+            'Bebidas': ['Cerveza', 'Gaseosa', 'Vino Tinto', 'Agua Saborizada', 'Jugo de Naranja', 'Vino Blanco', 'Fernet', 'Energizante', 'Té Helado', 'Agua con Gas']
+        };
+
+        let storeDataCache = {};
+
+        function generateStoreData(storeId) {
+            if (storeDataCache[storeId]) return storeDataCache[storeId];
+            
+            const config = storeConfigs[storeId];
+            const productCount = config.perishableCount;
+            const products = [];
+            
+            // Generate products with store-specific variations
+            for (let i = 0; i < productCount; i++) {
+                const category = categories[Math.floor(i / (productCount/6))];
+                const basePrice = Math.random() * 2000 + 100;
+                
+                // Store-specific price adjustments
+                let priceMultiplier = 1.0;
+                switch(storeId) {
+                    case 'zona_norte': priceMultiplier = 1.4; break;
+                    case 'mendoza': priceMultiplier = 1.3; break;
+                    case 'mar_del_plata': priceMultiplier = 1.2; break;
+                    case 'cordoba': priceMultiplier = 0.8; break;
+                    case 'zona_sur': priceMultiplier = 0.7; break;
+                    default: priceMultiplier = 1.0;
+                }
+                
+                products.push({
+                    id: i + 1,
+                    name: baseNames[category][i % 10] || `${category} Item ${i}`,
+                    category: category,
+                    price: parseFloat((basePrice * priceMultiplier).toFixed(2)),
+                    stock: Math.floor(Math.random() * 150 + 20),
+                    expiresInDays: Math.floor(Math.random() * 15 + 1),
+                    forecastedDemand: Math.floor(Math.random() * 150 + 20)
+                });
+            }
+            
+            // Add store-specific factors
+            products.forEach(p => {
+                p.factors = [];
+                if (['Bife de Chorizo', 'Chorizo Colorado', 'Cerveza'].includes(p.name)) {
+                    p.factors.push('⚽ Superclásico');
+                }
+                if (config.factors) {
+                    const randomFactor = config.factors[Math.floor(Math.random() * config.factors.length)];
+                    if (Math.random() > 0.7) p.factors.push(randomFactor);
+                }
+            });
+            
+            const atRiskProducts = products.filter(p => p.expiresInDays <= 4).sort((a,b) => a.expiresInDays - b.expiresInDays);
+            
+            storeDataCache[storeId] = {
+                products,
+                atRiskProducts,
+                config
+            };
+            
+            return storeDataCache[storeId];
+        }
+
+        const chefs = [
+            { id: 1, name: 'Chef Martín', specialty: 'Cocina Argentina Moderna' },
+            { id: 2, name: 'Chef Lucía', specialty: 'Cocina Familiar Argentina' },
+            { id: 3, name: 'Chef Diego', specialty: 'Cocina Rápida y Saludable' },
+            { id: 4, name: 'Chef Florencia', specialty: 'Cocina Vegana y Sustentable' },
+        ];
+        
+        const fullRecipeBook = {
+            1: [ { name: 'Empanadas de {product}', time: '45 min', difficulty: 'Medio', category: ['Carnes', 'Verduras'] }, { name: 'Ensalada Criolla con {product}', time: '15 min', difficulty: 'Fácil', category: ['Verduras', 'Frutas'] } ],
+            2: [ { name: 'Asado de {product}', time: '90 min', difficulty: 'Medio', category: ['Carnes'] }, { name: 'Milanesas de {product}', time: '30 min', difficulty: 'Fácil', category: ['Carnes'] } ]
+        };
+        
+        let generatedRecipes = [];
+        let currentStoreData = null;
+
+        // --- FUNCIONES MULTI-SUCURSAL ---
+        function switchStore() {
+            const selector = document.getElementById('storeSelector');
+            currentStore = selector.value;
+            currentStoreData = generateStoreData(currentStore);
+            updateStoreDisplay();
+            renderCurrentTab();
+        }
+        
+        function updateStoreDisplay() {
+            const config = currentStoreData.config;
+            const storeDetails = document.getElementById('storeDetails');
+            const storeStats = document.getElementById('storeStats');
+            
+            storeDetails.innerHTML = `
+                <h3 style="color: #E31E24; margin-bottom: 0.5rem;">${config.name}</h3>
+                <p style="margin-bottom: 0.25rem;"><strong>Dirección:</strong> ${config.address}</p>
+                <p style="margin-bottom: 0.25rem;"><strong>Tipo:</strong> ${config.type} | <strong>Gerente:</strong> ${config.manager}</p>
+                <p><strong>Demographics:</strong> ${config.demographics}</p>
+            `;
+            
+            storeStats.innerHTML = `
+                <div class="store-stat">
+                    <div class="store-stat-value">${config.size}</div>
+                    <div class="store-stat-label">Superficie</div>
+                </div>
+                <div class="store-stat">
+                    <div class="store-stat-value">${config.employees}</div>
+                    <div class="store-stat-label">Empleados</div>
+                </div>
+                <div class="store-stat">
+                    <div class="store-stat-value">${config.perishableCount}</div>
+                    <div class="store-stat-label">SKUs Perecederos</div>
+                </div>
+                <div class="store-stat">
+                    <div class="store-stat-value">${currentStoreData.atRiskProducts.length}</div>
+                    <div class="store-stat-label">En Riesgo</div>
+                </div>
+            `;
+        }
+        
+        function renderCurrentTab() {
+            const activeTab = document.querySelector('.tab-content.active').id;
+            switch(activeTab) {
+                case 'manager-view': renderManagerViewTab(); break;
+                case 'inventory': renderInventoryTab(); break;
+                case 'customers': renderCustomersTab(); break;
+                case 'forecast': renderForecastTab(); break;
+                case 'chef-lidy': renderChefIATab(); break;
+                case 'insights': renderInsightsTab(); break;
+                case 'comparison': renderComparisonTab(); break;
+            }
+        }
+
+        // --- FUNCIONES DE RENDERIZADO ACTUALIZADAS ---
+        function renderManagerViewTab() {
+            if (!currentStoreData) return;
+            
+            const config = currentStoreData.config;
+            const atRiskValue = currentStoreData.atRiskProducts.reduce((sum, p) => sum + (p.stock * p.price), 0);
+            const totalValue = currentStoreData.products.reduce((sum, p) => sum + (p.stock * p.price), 0);
+            
+            document.getElementById('manager-perishable-count').textContent = config.perishableCount;
+            document.getElementById('manager-at-risk-item-count').textContent = currentStoreData.atRiskProducts.length;
+            document.getElementById('manager-at-risk-value').textContent = `$${atRiskValue.toLocaleString('es-AR', {maximumFractionDigits:0})}`;
+            document.getElementById('manager-total-stock-value').textContent = `$${totalValue.toLocaleString('es-AR', {maximumFractionDigits:0})}`;
+            
+            const kpis = config.kpis;
+            const formatTrend = (current, previous) => {
+                const change = ((current - previous) / previous) * 100;
+                return `<span class="trend ${change >= 0 ? 'trend-up' : 'trend-down'}">${change >= 0 ? '▲' : '▼'} ${change.toFixed(1)}%</span>`;
+            };
+            
+            document.getElementById('kpi-total-clients').innerHTML = `<div class="card-title">Clientes Activos (STD)</div><div class="metric-large">${kpis.totalClients.current.toLocaleString('es-AR')} ${formatTrend(kpis.totalClients.current, kpis.totalClients.previous)}</div><div class="card-subtitle">${kpis.totalClients.period}</div>`;
+            document.getElementById('kpi-avg-basket').innerHTML = `<div class="card-title">Ticket Promedio (MTD)</div><div class="metric-large">$${kpis.avgBasket.current.toFixed(2)} ${formatTrend(kpis.avgBasket.current, kpis.avgBasket.previous)}</div><div class="card-subtitle">${kpis.avgBasket.period}</div>`;
+            document.getElementById('kpi-visit-freq').innerHTML = `<div class="card-title">Frecuencia de Visita (MTD)</div><div class="metric-large">${kpis.visitFreq.current.toFixed(1)}x ${formatTrend(kpis.visitFreq.current, kpis.visitFreq.previous)}</div><div class="card-subtitle">${kpis.visitFreq.period}</div>`;
+            document.getElementById('kpi-ytd-revenue').innerHTML = `<div class="card-title">Ventas (YTD)</div><div class="metric-large">$${(kpis.ytdRevenue.current/1000000).toFixed(1)}M ${formatTrend(kpis.ytdRevenue.current, kpis.ytdRevenue.previous)}</div><div class="card-subtitle">${kpis.ytdRevenue.period}</div>`;
+        }
+
+        function renderInventoryTab() {
+            if (!currentStoreData) return;
+            document.getElementById('at-risk-item-table-body').innerHTML = currentStoreData.atRiskProducts.map(p => `<tr><td><strong>${p.name}</strong><br><small>${p.category}</small></td><td style="text-align: center;">${p.id.toString().padStart(3, '0')}</td><td style="text-align: center;">${p.stock}</td><td style="text-align: center;">$${(p.price * p.stock).toFixed(2)}</td><td style="text-align: center;"><span class="badge badge-danger">${p.expiresInDays} días</span></td><td style="text-align: center;"><button class="btn btn-primary" style="padding: 0.5rem 0.75rem; font-size: 0.875rem;" onclick="handleItemAction(${p.id})">Acción</button></td></tr>`).join('');
+        }
+        
+        function renderCustomersTab() {
+            if (!currentStoreData) return;
+            const segments = currentStoreData.config.customerSegments || [];
+            document.getElementById('customer-segment-list').innerHTML = segments.map(s => {
+                const statusBadge = s.status === 'En Riesgo' ? 'badge-danger' : s.status === 'En Atención' ? 'badge-warning' : 'badge-success';
+                const trendArrow = s.tendency === 'up' ? '▲' : s.tendency === 'down' ? '▼' : '▬';
+                const trendColor = s.tendency === 'up' ? 'trend-up' : s.tendency === 'down' ? 'trend-down' : '';
+                return `<div class="card"><div class="card-header"><span class="card-title">${s.name}</span><span class="badge ${statusBadge}">${s.status}</span></div><p style="font-size: 1rem; margin: 0.5rem 0;"><strong>${s.clients.toLocaleString('es-AR')}</strong> clientes</p><div style="display: flex; justify-content: space-between; margin: 1rem 0;"><div><div class="card-subtitle">Ticket Promedio</div><strong style="font-size: 1.1rem;">$${s.details.basket.toFixed(2)}</strong></div><div><div class="card-subtitle">Frecuencia</div><strong style="font-size: 1.1rem;">${s.details.freq}x/mes</strong></div><div><div class="card-subtitle">Tendencia</div><strong style="font-size: 1.1rem;" class="${trendColor}">${trendArrow}</strong></div></div><div><h4 style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.75rem; text-transform: uppercase;">Sugerencias Estratégicas</h4><div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">${s.strategic_suggestions.map(sug => `<button class="btn btn-strategy" onclick="handleStrategyClick('${sug.action}', ${s.id})">${sug.text}</button>`).join('')}</div></div></div>`;
+            }).join('');
+        }
+
+        function renderForecastTab() {
+            if (!currentStoreData) return;
+            
+            const config = currentStoreData.config;
+            const formatDate = (dateStr) => new Date(dateStr + 'T00:00:00').toLocaleDateString('es-AR', {day:'2-digit', month:'2-digit'});
+            
+            // Use store-specific weather
+            document.getElementById('weather-forecast').innerHTML = config.weather.map(w => `<div class="weather-grid-item"><div class="day">${w.day}</div><div class="weather-icon">${w.condition}</div><div class="temp">${w.temp}</div></div>`).join('');
+            
+            // Mock events based on store location
+            let localEvents = [{ name: 'Sin eventos programados', date: '2025-09-01' }];
+            let localMatches = [{ name: 'Sin partidos locales', date: '2025-09-01' }];
+            
+            switch(currentStore) {
+                case 'bsas_centro':
+                    localEvents = [{ name: 'Expo Oficinas Centro', date: '2025-09-15' }];
+                    localMatches = [{ home_team: 'Boca', away_team: 'River', date: '2025-09-12', location: 'La Bombonera' }];
+                    break;
+                case 'cordoba':
+                    localEvents = [{ name: 'Inicio Ciclo Lectivo UNC', date: '2025-08-25' }];
+                    localMatches = [{ home_team: 'Talleres', away_team: 'Belgrano', date: '2025-08-28', location: 'Mario Kempes' }];
+                    break;
+                case 'mendoza':
+                    localEvents = [{ name: 'Festival de la Vendimia', date: '2025-09-10' }];
+                    break;
+                case 'mar_del_plata':
+                    localEvents = [{ name: 'Festival de Cine', date: '2025-08-30' }];
+                    break;
+            }
+            
+            document.getElementById('events-list').innerHTML = localEvents.map(e => `<li><strong>${formatDate(e.date)}:</strong> ${e.name}</li>`).join('');
+            document.getElementById('matches-list').innerHTML = localMatches.map(m => `<li><strong>${formatDate(m.date)}:</strong> ${m.home_team} vs ${m.away_team} <small>(${m.location})</small></li>`).join('') || '<li>Sin partidos programados</li>';
+            
+            document.getElementById('forecast-table-body').innerHTML = currentStoreData.products.slice(0, 15).map(p => {
+                const diff = p.stock - p.forecastedDemand;
+                let status, badgeClass, recomendacion, recomendacionIcon;
+                if (diff > p.stock * 0.2) { status = 'Exceso'; badgeClass = 'badge-info'; recomendacion = 'Promocionar'; recomendacionIcon = '💡';}
+                else if (diff < p.stock * -0.2) { status = 'Crítico'; badgeClass = 'badge-danger'; recomendacion = 'Reponer'; recomendacionIcon = '🛒'; }
+                else { status = 'Estable'; badgeClass = 'badge-success'; recomendacion = 'Mantener'; recomendacionIcon = '✅'; }
+                const factorsHTML = p.factors.map(f => `<span class="badge badge-event">${f}</span>`).join(' ');
+                return `<tr><td><strong>${p.name}</strong><br><small>${p.category}</small></td><td style="text-align: center;">${p.stock}</td><td style="text-align: center;">${p.forecastedDemand}</td><td>${factorsHTML || 'N/A'}</td><td style="text-align: center;"><span class="badge ${badgeClass}">${status}</span></td><td class="clickable" onclick="handleForecastAction('${recomendacion}', '${p.name}')">${recomendacionIcon} ${recomendacion}</td></tr>`;
+            }).join('');
+        }
+        
+        function renderChefIATab() {
+            if (!currentStoreData) return;
+            const segments = currentStoreData.config.customerSegments || [];
+            document.getElementById('chef-ia-segments').innerHTML = segments.map(s => `<div id="segment-card-${s.id}" class="card selectable-card" onclick="selectCustomerSegment(event, ${s.id})"><div class="card-title">${s.name}</div><p class="card-subtitle">${s.clients.toLocaleString('es-AR')} clientes</p></div>`).join('');
+        }
+        
+        function renderInsightsTab() {
+            if (!currentStoreData) return;
+            const overstockValue = currentStoreData.atRiskProducts.reduce((sum, p) => sum + (p.stock * p.price), 0);
+            const lossesReduced = overstockValue * 0.18; 
+            document.getElementById('insights-overstock-value').textContent = `$${overstockValue.toLocaleString('es-AR', {maximumFractionDigits:0})}`;
+            document.getElementById('insights-recipe-impact').textContent = `$${lossesReduced.toLocaleString('es-AR', {maximumFractionDigits:0})}`;
+            document.getElementById('insights-losses-reduced').textContent = `$${lossesReduced.toLocaleString('es-AR', {maximumFractionDigits:0})}`;
+            document.getElementById('insights-annual-projection').textContent = `$${(lossesReduced * 12).toLocaleString('es-AR', {maximumFractionDigits:0})}`;
+        }
+
+        function renderComparisonTab() {
+            const comparisonGrid = document.getElementById('comparison-grid');
+            comparisonGrid.innerHTML = '';
+            
+            Object.keys(storeConfigs).forEach(storeId => {
+                const storeData = generateStoreData(storeId);
+                const config = storeData.config;
+                const kpis = config.kpis;
+                const atRiskValue = storeData.atRiskProducts.reduce((sum, p) => sum + (p.stock * p.price), 0);
+                
+                const storeDiv = document.createElement('div');
+                storeDiv.className = 'comparison-store';
+                storeDiv.innerHTML = `
+                    <h3>${config.name}</h3>
+                    <div class="comparison-metrics">
+                        <div class="comparison-metric">
+                            <span>Tipo:</span>
+                            <strong>${config.type}</strong>
+                        </div>
+                        <div class="comparison-metric">
+                            <span>Clientes Activos:</span>
+                            <strong>${kpis.totalClients.current.toLocaleString('es-AR')}</strong>
+                        </div>
+                        <div class="comparison-metric">
+                            <span>Ticket Promedio:</span>
+                            <strong>$${kpis.avgBasket.current.toFixed(0)}</strong>
+                        </div>
+                        <div class="comparison-metric">
+                            <span>Productos en Riesgo:</span>
+                            <strong style="color: #E31E24;">${storeData.atRiskProducts.length}</strong>
+                        </div>
+                        <div class="comparison-metric">
+                            <span>Valor en Riesgo:</span>
+                            <strong style="color: #E31E24;">$${(atRiskValue/1000).toFixed(0)}K</strong>
+                        </div>
+                        <div class="comparison-metric">
+                            <span>Ventas YTD:</span>
+                            <strong style="color: #10b981;">$${(kpis.ytdRevenue.current/1000000).toFixed(1)}M</strong>
+                        </div>
+                    </div>
+                `;
+                comparisonGrid.appendChild(storeDiv);
+            });
+        }
+
+        // --- FUNCIONES DE UTILIDAD MANTENIDAS ---
+        function showTab(event, tabName, isProgrammatic = false) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            const tabButton = document.querySelector(`.nav-tab[onclick*="'${tabName}'"]`);
+            if(tabButton) tabButton.classList.add('active');
+            renderCurrentTab();
+        }
+
+        function handleStrategyClick(action, segmentId) {
+            showConfirmationModal("Simulación de Estrategia", `Acción '${action}' aplicada para el segmento seleccionado en ${currentStoreData.config.name}.`);
+        }
+        
+        function handleItemAction(productId) {
+            const product = currentStoreData.products.find(p => p.id === productId);
+            document.getElementById('action-modal-title').textContent = `Acciones para: ${product.name}`;
+            document.getElementById('action-modal-buttons').innerHTML = `<button class="btn btn-primary" onclick="showTab(null, 'chef-lidy', true); hideActionModal();">👨‍🍳 Crear Receta</button><button class="btn" onclick="showConfirmationModal('Descuento Aplicado', 'Descuento del 30% aplicado a ${product.name} en ${currentStoreData.config.name}.'); hideActionModal();">💰 Aplicar Descuento</button>`;
+            document.getElementById('action-modal').style.display = 'flex';
+        }
+
+        function handleForecastAction(action, productName) {
+            showConfirmationModal("Acción de Pronóstico", `${action} ejecutado para ${productName} en ${currentStoreData.config.name}.`);
+        }
+
+        function handleInsightClick(insightType) {
+            const messages = {
+                overstock: { title: "Reporte de Exceso", msg: `Análisis de exceso para ${currentStoreData.config.name} completado.`},
+                recipe: { title: "Reporte de Recetas", msg: `Impacto de recetas en ${currentStoreData.config.name} analizado.`},
+                losses: { title: "Reducción de Pérdidas", msg: `Análisis de pérdidas para ${currentStoreData.config.name} disponible.`},
+                projection: { title: "Proyección Anual", msg: `Proyecciones específicas para ${currentStoreData.config.name} calculadas.`}
+            };
+            showConfirmationModal(messages[insightType].title, messages[insightType].msg);
+        }
+
+        function selectCustomerSegment(event, segmentId) {
+            document.querySelectorAll('#chef-ia-segments .selectable-card').forEach(c => c.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            const segments = currentStoreData.config.customerSegments || [];
+            const segment = segments.find(s => s.id === segmentId);
+            const recommendedChefId = segment ? segment.recommendedChef || 2 : 2;
+            const chefListEl = document.getElementById('chef-ia-chef-list');
+            chefListEl.innerHTML = chefs.map(c => `<div class="card selectable-card ${c.id === recommendedChefId ? 'selected' : ''}" onclick="selectChef(event, ${segmentId}, ${c.id})"><div class="card-title">${c.name}</div><p class="card-subtitle">${c.specialty}</p></div>`).join('');
+            document.getElementById('chef-selection-column').classList.remove('disabled');
+            selectChef(null, segmentId, recommendedChefId);
+        }
+        
+        function selectChef(event, segmentId, chefId) {
+            if(event) {
+                document.querySelectorAll('#chef-ia-chef-list .selectable-card').forEach(c => c.classList.remove('selected'));
+                event.currentTarget.classList.add('selected');
+            }
+            generateRecipesForSegmentAndChef(segmentId);
+            renderGeneratedRecipes(generatedRecipes);
+            document.getElementById('chef-ia-results-container').style.display = 'block';
+        }
+
+        function generateRecipesForSegmentAndChef(segmentId) {
+            generatedRecipes = []; 
+            const recipeTemplates = fullRecipeBook[segmentId] || fullRecipeBook[1];
+            const eligibleProducts = currentStoreData.atRiskProducts.filter(p => p.category !== 'Bebidas');
+            let usedProducts = new Set();
+            for(const template of recipeTemplates){
+                if(generatedRecipes.length >= 3) break;
+                const product = eligibleProducts.find(p => template.category.includes(p.category) && !usedProducts.has(p.id));
+                if(product){
+                    usedProducts.add(product.id);
+                    generatedRecipes.push({
+                        id: `generated_${segmentId}_${product.id}`, name: template.name.replace('{product}', product.name),
+                        mainIngredient: product.name, time: template.time, difficulty: template.difficulty
+                    });
+                }
+            }
+            return generatedRecipes;
+        }
+
+        function renderGeneratedRecipes(recipes) {
+            const recipesEl = document.getElementById('chef-ia-recipes-container');
+            if (recipes.length > 0) {
+                recipesEl.innerHTML = recipes.map(r => `<div class="recipe-item"><input type="checkbox" id="recipe-${r.id}" data-recipe-id="${r.id}"><label for="recipe-${r.id}" class="recipe-item-info"><h4>${r.name}</h4><p>${r.time} • ${r.difficulty}</p></label></div>`).join('');
+            } else {
+                recipesEl.innerHTML = '<p class="card-subtitle">No se encontraron recetas compatibles para los productos en riesgo actuales.</p>';
+            }
+        }
+        
+        function createEmailCampaignFromSelected() {
+            const selectedCheckboxes = document.querySelectorAll('#chef-ia-recipes-container input[type="checkbox"]:checked');
+            if (selectedCheckboxes.length === 0) { showConfirmationModal('Atención','Por favor, seleccioná al menos una receta para crear la campaña.'); return; }
+            const selectedIds = Array.from(selectedCheckboxes).map(cb => cb.dataset.recipeId);
+            showConfirmationModal("Campaña Creada", `Campaña con ${selectedIds.length} receta(s) creada para ${currentStoreData.config.name}.`);
+        }
+
+        function hideActionModal() { document.getElementById('action-modal').style.display = 'none'; }
+        
+        function showConfirmationModal(title, message) {
+            const modal = document.getElementById('confirmation-modal');
+            document.getElementById('confirmation-title').textContent = title;
+            document.getElementById('confirmation-message').innerHTML = message;
+            modal.style.display = 'flex';
+        }
+        
+        // --- INICIALIZACIÓN ---
+        function initApp() {
+            currentStoreData = generateStoreData(currentStore);
+            updateStoreDisplay();
+            renderManagerViewTab();
+            renderInventoryTab();
+            renderForecastTab();
+            renderCustomersTab();
+            renderChefIATab();
+            renderInsightsTab();
+
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', (e) => e.currentTarget.closest('.modal-overlay').style.display = 'none');
+            });
+            document.getElementById('confirmation-close').addEventListener('click', () => {
+                 document.getElementById('confirmation-modal').style.display = 'none';
+            });
+            
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
